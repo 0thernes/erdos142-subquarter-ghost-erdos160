@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# yaml-language-server: \=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # SPDX-License-Identifier: Apache-2.0
 version: v0.4
 project:
@@ -14,9 +14,13 @@ project:
     constructive anti-lookup diagonalization barrier. 7 Palomar targets verified across five independent
     kernels.'
   authors:
-  - 'Alexander Stephen Donahue (ORCID: 0009-0006-8168-9648, GitHub: 0thernes)'
+  - name: Alexander Stephen Donahue
+    github: 0thernes
+    orcid: 0009-0006-8168-9648
   responsible_maintainers:
-  - Alexander Stephen Donahue (@0thernes)
+  - name: Alexander Stephen Donahue
+    github: 0thernes
+    orcid: 0009-0006-8168-9648
   license: Apache-2.0
 classification:
   arxiv:
@@ -48,7 +52,8 @@ sources:
   location: 4-level sphere-preimage lower bound for k = 2^4 + 1 = 17
   relationship: background
   author_endorsement: not-contacted
-  note: Proved from scratch inside this zero-Mathlib development to make the [3, 16] power-window adjacent-ratio collapse unconditional on Rankin k = 17.
+  note: Proved from scratch inside this zero-Mathlib development to make the [3, 16] power-window adjacent-ratio
+    collapse unconditional on Rankin k = 17.
 status:
   scope: '7 Palomar-isolated zero-Mathlib Lean 4.35.0 theorems verified across five independent kernels.
     Rankin k=17 and the Hardy Exp-Log barrier are unconditional; [3,16] collapse and Erdos #160 lifts
