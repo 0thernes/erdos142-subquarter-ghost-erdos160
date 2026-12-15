@@ -46,8 +46,9 @@ sources:
   id: https://doi.org/10.1017/S0080454100007792
   type: article
   location: 4-level sphere-preimage lower bound for k = 2^4 + 1 = 17
-  relationship: formalizes
+  relationship: background
   author_endorsement: not-contacted
+  note: Proved from scratch inside this zero-Mathlib development to make the [3, 16] power-window adjacent-ratio collapse unconditional on Rankin k = 17.
 status:
   scope: '7 Palomar-isolated zero-Mathlib Lean 4.35.0 theorems verified across five independent kernels.
     Rankin k=17 and the Hardy Exp-Log barrier are unconditional; [3,16] collapse and Erdos #160 lifts

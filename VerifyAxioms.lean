@@ -6,8 +6,12 @@ ORCID: 0009-0006-8168-9648
 
 Verbatim `#print axioms` Audit for Pillar 3 (`AdjacentErdos160` + `Solution`).
 -/
-import AdjacentErdos160
-import Solution
+module
+
+public import AdjacentErdos160
+public import Solution
+
+@[expose] public section
 
 #print axioms AdjacentErdos160.Palomar.rankin_r17_lower
 #print axioms AdjacentErdos160.Palomar.adjacent_collapse_power_window_3_to_16
