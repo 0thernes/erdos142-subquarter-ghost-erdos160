@@ -1,0 +1,17 @@
+'AdjacentErdos160.Palomar.rankin_r17_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentErdos160.Palomar.adjacent_collapse_power_window_3_to_16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdjacentErdos160.Palomar.adjacent_collapse_switch_dichotomy_3_to_16' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdjacentErdos160.Palomar.erdos160_prefix_two_thirds_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'AdjacentErdos160.Palomar.erdos160_subquarter_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentErdos160.Palomar.expLog_anti_lookup_barrier' depends on axioms: [propext, Quot.sound]
+'AdjacentErdos160.Palomar.monomial_eventual_dominance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentErdos160.h160_four_eq_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentErdos160.witness_r3_5_ge4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AdjacentErdos160.refute_parity_in_expLog' depends on axioms: [propext, Quot.sound]
+'AdjacentErdos160.refute_squares_polyFree2' depends on axioms: [propext, Quot.sound]

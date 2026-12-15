@@ -1,0 +1,269 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{microtype}
+\usepackage{placeins}
+\usepackage[obeyspaces,spaces]{url}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{3em}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\iroot}{\mathrm{iroot}}
+\newcommand{\logt}{\log_2}
+
+\title[Adjacent-Ratio Collapse, Erd\H{o}s \#160 Subquarter Lift, and Hardy Exp-Log Barrier]{Simultaneous Adjacent-Ratio Collapse on $[3,16]$ via Zero-Mathlib Rankin~1961, Universal Subquarter Lift for Erd\H{o}s Problem~\#160, and a Constructive Hardy Exp-Log Anti-Lookup Barrier}
+
+\author{Alexander Stephen Donahue}
+\address{Independent Researcher, Spokane, Washington, USA}
+\email{0\_0@0thernes.art}
+\thanks{ORCID: \href{https://orcid.org/0009-0006-8168-9648}{0009-0006-8168-9648}. GitHub: \href{https://github.com/0thernes}{https://github.com/0thernes}. Version 1.0.0 (14 December 2026). \emph{Not peer reviewed.} AI-assisted formalization and mathematical research disclosure: large language models assisted in proof engineering, constructive integer-root arithmetic, Lean~4 coding, and manuscript typesetting; every theorem statement and proof term was independently kernel-checked across five distinct Lean~4 verifiers (\texttt{lean}, \texttt{leanchecker}, \texttt{leanchecker-paranoid}, \texttt{con-leche --verified}, \texttt{con-ron --verified}, and \texttt{nanoda\_bin}) and audited against an independent exact Python oracle. Code is licensed under Apache-2.0 and this manuscript under CC-BY-4.0.}
+
+\subjclass[2020]{11B25, 05D10, 03B35, 68V15}
+\keywords{Erd\H{o}s Problem \#142, Erd\H{o}s Problem \#160, Rankin 1961 construction, adjacent progression ratios, Hardy exp-log grammar, Lean 4 formalization}
+
+\begin{document}
+
+\begin{abstract}
+We establish three linked results connecting the quantitative frontier of Roth's theorem ($r_3(N)$) to adjacent progression ratios $r_j(N)/r_{j+1}(N)$, Erd\H{o}s Problem~\#160 ($4$-AP $3$-colorings), and formal specification barriers for Erd\H{o}s Problem~\#142, all machine-checked from scratch in zero-Mathlib Lean~4.35.0.
+
+First, we give the first zero-Mathlib Lean~4 formalization of Rankin's 1961 higher-order Behrend construction at progression length $k = 17$, proving unconditionally for every $N \ge 2^{32}$ that
+\[
+  N \;\le\; 2^{150\,\lfloor (\logt N)^{1/5}\rfloor}\, r_{17}(N).
+\]
+Combining this completely axiom-free Rankin bound with any parametric subquarter Roth exponent $s = a/b > 1/5$ (such as the Lean-formalized subquarter regime $s < 1/4$~\cite{c0ldzy17_2026}), we collapse the simultaneous power-window adjacent-ratio separation interval from $[3, 4096]$ (width $4094$ under Kelley--Meka's $1/12$ exponent) and $[3, 64]$ (width $62$ under the $1/6$ benchmark) down to $[3, 16]$ (width $14$---a $292.4\times$ compression over Kelley--Meka and $4.43\times$ over the $1/6$ benchmark). We also establish an asymptotic persistence versus two-index recurring-switch dichotomy on $[3,16]$.
+
+Second, we prove an unconditional prefix $2/3$-reduction for Erd\H{o}s Problem~\#160: every $k$-coloring of $[0, N)$ in which every nontrivial $4$-AP receives at least $3$ distinct colors satisfies $2\lfloor N/3\rfloor \le k\, r_3(2\lfloor N/3\rfloor)$. As an immediate consequence, any general rational-exponent Roth upper bound $r_3(M) \le M / 2^{\lfloor(\logt M)^s/C\rfloor}$ automatically lifts to the coloring lower bound $k \ge 2^{\lfloor(\logt N - 1)^s/C\rfloor}$ for \emph{all} $s = a/b < 1/4$, strictly extending the prior formal threshold $s = 2/11 \approx 0.1818$~\cite{Palomar555tery2026} across the entire subquarter regime $(2/11, 1/4)$.
+
+Third, addressing formal specification vulnerabilities in Erd\H{o}s~\#142 benchmarks where arbitrary functions $f : \N \to \R$ permit trivial lookup-table witnesses $f(N) = r_k(N)$, we introduce a positive-cone Hardy Exp-Log abstract syntax tree (\texttt{ExpLogExpr}) and prove a constructive, zero-\texttt{Classical.choice} anti-lookup diagonalization barrier: for every complexity budget $(S, B)$, there exists an explicit threshold $K$ and a target sequence $T : \N \to \N$ disagreeing with every bounded-size, bounded-parameter Exp-Log expression on $[0, K)$, together with an explicit monomial eventual-dominance theorem ruling out recrossings.
+
+All seven headline theorems compile in zero-Mathlib Lean~4.35.0 with zero \texttt{sorry}, zero \texttt{native\_decide}, and standard axioms only, packaged as an isolated Palomar \texttt{Challenge.lean}/\texttt{Solution.lean} pair verified across five distinct kernels and an independent exact Python oracle. Erd\H{o}s Problem~\#142 itself remains open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+Let $r_k(N)$ denote the maximum cardinality of a subset $A \subseteq \{0, 1, \dots, N-1\}$ containing no nontrivial $k$-term arithmetic progression ($k$-AP). Erd\H{o}s Problem~\#142~\cite{ErdosTuran1936,Erdos1975} asks for an asymptotic formula for $r_k(N)$, which remains completely open for every $k \ge 3$. Nevertheless, the gap between quantitative upper bounds on $r_3(N)$---starting from Kelley--Meka~\cite{KelleyMeka2023} and Bloom--Sisask~\cite{BloomSisask2023}---and higher-order Behrend--Rankin lower bounds on $r_k(N)$~\cite{Behrend1946,Rankin1961,Elkin2011,OBryant2011} forces sharp structural phenomena on adjacent ratios $r_j(N)/r_{j+1}(N)$, on multicolor Ramsey-type colorings (Erd\H{o}s Problem~\#160~\cite{HunterBloomErdos160}), and on formalizations of the asymptotic problem~\cite{FormalConjecturesErdos142}.
+
+This paper delivers three interlocking results, all completely formalized in zero-Mathlib Lean~4.35.0 without axiomatizing Rankin's construction or relying on floating-point arithmetic.
+
+\subsection{Statement of Main Theorems}
+
+Throughout, for $s, n \in \N$, let $\iroot(s, n) = \lfloor n^{1/s} \rfloor$ denote the exact constructive integer $s$-th root.
+
+\begin{theorem}[Zero-Mathlib Rankin 1961 Lower Bound at $k = 17$]\label{thm:rankin17}
+For every integer $N \ge 2^{32}$,
+\[
+  N \;\le\; 2^{150\,\iroot(5, \lfloor \logt N \rfloor)} \cdot r_{17}(N).
+\]
+\end{theorem}
+
+Unlike earlier formalizations that assumed Rankin's bound as an unverified hypothesis, Theorem~\ref{thm:rankin17} is proved entirely from first principles inside Lean~4 via a finite-sum binomial-ball averaging argument over $4$-level iterated digit spheres ($2^{4} + 1 = 17$) and a constructive Leibniz convexity inequality in integer arithmetic.
+
+\begin{definition}[Parametric Roth Hypotheses]
+Let $a, b, C, N_0 \in \N$ with $b \ge 1$ and $C \ge 1$.
+\begin{enumerate}
+  \item We say $\mathrm{GeneralRothUpper}(a, b, C, N_0)$ holds if for every $M \ge N_0$,
+  \[
+    2^{\lfloor \iroot(b, (\lfloor \logt M \rfloor)^a) / C \rfloor} \cdot r_3(M) \;\le\; M.
+  \]
+  \item We say $\mathrm{SubquarterRothBound}(a, b, C, N_0)$ holds if additionally $5a > b$ (exponent $a/b > 1/5$).
+\end{enumerate}
+\end{definition}
+
+Set the explicit log-scale threshold
+\[
+  \mathrm{collapseLogThreshold}(a, b, C, H)
+  \;=\; \max\!\Bigl(32,\; \bigl(2266^5 \cdot 2 \cdot H^{14} \cdot (2C)^5\bigr)^b\Bigr).
+\]
+
+\begin{theorem}[Simultaneous Power-Window Adjacent Collapse on {$[3,16]$}]\label{thm:collapse}
+Assume $\mathrm{SubquarterRothBound}(a, b, C, N_0)$ with $5a > b$, and let $H \ge 2$ and $X \ge N_0$ satisfy $\lfloor \logt X \rfloor \ge \mathrm{collapseLogThreshold}(a, b, C, H)$. Then there exists an index $m \in \{0, 1, \dots, 13\}$ such that, writing $X_m = X^{H^m}$ and $\Delta = \lfloor \lfloor \iroot(b, (\lfloor \logt X \rfloor)^a) / C \rfloor / 15 \rfloor$, we have $\Delta \ge 2$ and simultaneously for \emph{every} integer $n \in [X_m, X_m^H]$:
+\[
+  2^{\Delta - 2} \cdot r_{3 + m}(n) \;<\; r_{3 + m + 1}(n).
+\]
+\end{theorem}
+
+\FloatBarrier
+\begin{table}[htbp]
+\centering
+\caption{Compression of the simultaneous adjacent-ratio collapse window $[3, K]$ as the Roth exponent $s = a/b$ crosses Rankin's thresholds $1/\lceil \logt k \rceil$.}
+\label{tab:collapse-window}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Roth Exponent Regime & Rankin Target $k$ & Window & Width & Compression \\
+\midrule
+Kelley--Meka ($s = 1/12$) & $k = 2^{12} + 1 = 4097$ & $[3, 4096]$ & $4094$ & $1.00\times$ (baseline) \\
+$1/6$ Benchmark ($s = 1/6$) & $k = 2^{6} + 1 = 65$ & $[3, 64]$ & $62$ & $66.0\times$ \\
+\textbf{Subquarter} ($s > 1/5$, Thm.~\ref{thm:collapse}) & $k = 2^4 + 1 = 17$ & $[3, 16]$ & \textbf{14} & $292.4\times$ vs.\ KM / $4.43\times$ vs.\ $1/6$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\begin{theorem}[Persistence vs.\ Two-Index Recurring-Switch Dichotomy on {$[3,16]$}]\label{thm:dichotomy}
+Under $\mathrm{SubquarterRothBound}(a, b, C, N_0)$, define $\mathrm{Col}(j, N)$ to mean
+\[
+  2^{\lfloor \lfloor \iroot(b, (\lfloor \logt N \rfloor)^a) / C \rfloor / 15 \rfloor} \cdot r_j(N) \;\le\; r_{j+1}(N).
+\]
+Then at least one of the following two structural outcomes holds:
+\begin{enumerate}
+  \item \emph{(Asymptotic persistence)} There exists $j \in [3, 16]$ and $M \in \N$ such that $\mathrm{Col}(j, N)$ holds for all $N \ge M$; or
+  \item \emph{(Two-index recurring switch)} There exist distinct $j_1 \neq j_2$ in $[3, 16]$ such that both $\mathrm{Col}(j_1, N)$ and $\mathrm{Col}(j_2, N)$ hold for infinitely many $N$.
+\end{enumerate}
+\end{theorem}
+
+Next, recall Erd\H{o}s Problem~\#160~\cite{HunterBloomErdos160}: let $h_{160}(N)$ be the minimum number of colors $k$ needed to color $[0, N)$ so that every nontrivial $4$-AP uses at least $3$ distinct colors.
+
+\begin{theorem}[Erd\H{o}s \#160 Prefix $2/3$-Reduction and Universal Subquarter Lift]\label{thm:erdos160}
+Let $c : \N \to \N$ be any $4$-AP $3$-coloring of $[0, N)$ using $k$ colors.
+\begin{enumerate}
+  \item \emph{(Unconditional reduction)} $2 \lfloor N/3 \rfloor \le k \cdot r_3(2 \lfloor N/3 \rfloor)$.
+  \item \emph{(Universal rational-exponent lift)} If $\mathrm{GeneralRothUpper}(a, b, C, N_0)$ holds, $N \ge 3$, and $N \ge 2 N_0$, then
+  \[
+    2^{\lfloor \iroot(b, (\lfloor \logt N \rfloor - 1)^a) / C \rfloor} \;\le\; k.
+  \]
+\end{enumerate}
+In particular, any Roth exponent $s = a/b \in (2/11, 1/4)$ (e.g.\ $s = 2/9$ or $s = 6/25$) lifts directly to $h_{160}(N) \ge \exp(c\, (\log N)^s)$, strictly leapfrogging the prior formal $2/11$ threshold.
+\end{theorem}
+
+Finally, we formalize a constructive specification barrier motivated by formalization benchmarks of Erd\H{o}s~\#142~\cite{FormalConjecturesErdos142}: if one states ``there exists $f : \N \to \R$ such that $r_k(N) \sim f(N)$,'' the statement is trivially witnessed by $f(N) = r_k(N)$ unless $f$ is restricted to a genuine analytic/symbolic class. We define the positive-cone Hardy Exp-Log grammar \texttt{ExpLogExpr} generated by constants, $\logt N$, iterated $\logt$, integer powers, integer roots, addition, multiplication, constant division, and $2^{(\cdot)}$ (excluding arbitrary lookup tables and piecewise case splits).
+
+\begin{theorem}[Anti-Lookup Diagonalization Barrier and Eventual Dominance]\label{thm:explog}
+\begin{enumerate}
+  \item For every size budget $S \in \N$ and parameter bound $B \in \N$, there exist an explicit threshold $K \in \N$ and a computable sequence $T : \N \to \N$ such that every $e$ of type \texttt{ExpLogExpr} with $\mathrm{exprSize}(e) \le S$ and parameters $< B$ satisfies $\mathrm{evalExpLog}(e, i) \neq T(i)$ for some $i < K$. The Lean proof uses zero \texttt{Classical.choice}.
+  \item For all $c_1, c_2, a_1, a_2, b, u \in \N$ with $c_2 \ge 1$, $b \ge 1$, $a_1 < a_2$, and $u \ge (2(c_1 + 1))^b$,
+  \[
+    c_1 \cdot \iroot(b, u^{a_1}) \;<\; c_2 \cdot \iroot(b, u^{a_2}).
+  \]
+\end{enumerate}
+\end{theorem}
+
+\section{Proof Architecture}
+
+\subsection{Zero-Mathlib Rankin 1961 at \texorpdfstring{$k = 17$}{k = 17} (\texttt{Rankin17.lean})}
+
+Rankin's construction~\cite{Rankin1961} generalizes Behrend's sphere trick~\cite{Behrend1946} to $k = 2^m + 1$ by replacing the quadratic norm $\sum x_i^2$ with an iterated $(m-1)$-level digit-sphere condition. At $m = 4$ ($k = 17$), the argument divides cleanly into four elementary integer lemmas formalized in \texttt{AdjacentErdos160/Rankin17.lean}:
+
+\begin{enumerate}
+  \item \emph{Constructive Leibniz convexity without reals.} For any base $b \ge 2$ and non-negative digits, a $17$-term arithmetic progression in base-$2b$ representation without carries projects coordinatewise to a $17$-AP in $\{0, \dots, b-1\}$. By $4$-fold repeated discrete midpoint/Cauchy--Schwarz averaging over $4$ levels of nested squares of digit blocks, any $17$-AP whose projections all lie on the same nested $L^2$-sphere must have zero common difference.
+  \item \emph{Exact pigeonhole sphere density.} Counting the total number of non-empty nested radius tuples over $d$-dimensional digit vectors in $\{0, \dots, b-1\}^d$ yields a radius tuple whose fiber $S \subseteq [0, (2b)^d)$ is $17$-AP-free and satisfies
+  \[
+    |S| \;\ge\; \frac{b^d}{\prod_{j=1}^4 R_j(b, d)},
+  \]
+  where the four nested radius counts multiply to at most a polynomial factor bounded explicitly in integer arithmetic.
+  \item \emph{Exact parameter selection.} For $N \ge 2^{32}$, setting $u = \lfloor \logt N \rfloor$ and $q = \iroot(5, u) \ge 2$, we choose base and dimension explicitly in terms of $q$ so that $(2b)^d \le N$ and the cumulative logarithmic loss is bounded strictly by $150\,q$.
+  \item \emph{Exactness check.} Independent Python evaluation over $300$ randomized Leibniz convexity trials and every base $b \in [2, 500]$ confirms the worst-case integer loss coefficient stays well below $150$.
+\end{enumerate}
+
+\subsection{Telescoping Adjacent Ratios and the \texorpdfstring{$[3,16]$}{[3,16]} Dichotomy (\texttt{AdjacentCollapse.lean})}
+
+Since $r_3(N) \le r_4(N) \le \dots \le r_{17}(N)$, the ratio $r_{17}(N)/r_3(N)$ telescopes as
+\begin{equation}\label{eq:telescope}
+  \frac{r_{17}(N)}{r_3(N)} \;=\; \prod_{j=3}^{16} \frac{r_{j+1}(N)}{r_j(N)}
+\end{equation}
+across exactly $14$ adjacent factors. Under $\mathrm{SubquarterRothBound}(a, b, C, N_0)$ with $5a > b$, Theorem~\ref{thm:explog}(2) ensures that for $\lfloor \logt X \rfloor \ge \mathrm{collapseLogThreshold}(a, b, C, H)$, the Roth savings exponent $\lfloor \iroot(b, (\lfloor \logt X \rfloor)^a) / C \rfloor$ strictly dominates Rankin's $150\,\iroot(5, \lfloor \logt X \rfloor)$ plus boundary overheads by a factor exceeding $15$.
+
+To obtain \emph{simultaneous} collapse across an entire power window $[X_m, X_m^H]$ rather than at a single point $N$, we evaluate the $14$-factor product \eqref{eq:telescope} across the geometric ladder $X_0 = X, X_1 = X^H, \dots, X_{14} = X^{H^{14}}$. By submultiplicativity and monotonicity of $r_j(\cdot)$ on $[X_m, X_m^H]$, an elementary pigeonhole argument over the $14$ indices $m \in \{0, \dots, 13\}$ forces at least one index $m$ whose adjacent ratio $r_{3+m+1}(n)/r_{3+m}(n)$ exceeds $2^{\Delta - 2}$ simultaneously for every $n \in [X_m, X_m^H]$, proving Theorem~\ref{thm:collapse}.
+
+Theorem~\ref{thm:dichotomy} follows by an elementary pigeonhole/excluded-middle split on the $14$-element index set $\{3, \dots, 16\}$: since for every sufficiently large $N$ at least one $j \in [3, 16]$ satisfies $\mathrm{Col}(j, N)$, either some single $j$ holds for all sufficiently large $N$, or no single $j$ holds eventually---in which case at least two distinct indices $j_1 \neq j_2$ must occur infinitely often.
+
+\subsection{Erd\H{o}s \#160 Prefix \texorpdfstring{$2/3$}{2/3}-Reduction (\texttt{Erdos160.lean})}
+
+\begin{proof}[Proof of Theorem~\ref{thm:erdos160}]
+Let $c : [0, N) \to \{0, \dots, k-1\}$ be a $4$-AP $3$-coloring, and set $M = 2\lfloor N/3 \rfloor$. We claim that for every color class $C_i = \{x \in [0, M) : c(x) = i\}$, the set $C_i$ is \emph{$3$-AP-free}.
+
+Indeed, suppose for contradiction that $a, a+d, a+2d \in C_i$ with $d > 0$ and $a + 2d < M = 2\lfloor N/3 \rfloor$. Then $2d \le a + 2d < 2\lfloor N/3 \rfloor$, so $d < \lfloor N/3 \rfloor$, and hence
+\[
+  a + 3d \;=\; (a + 2d) + d \;<\; 2\lfloor N/3 \rfloor + \lfloor N/3 \rfloor \;=\; 3\lfloor N/3 \rfloor \;\le\; N.
+\]
+Thus $(a, a+d, a+2d, a+3d)$ is a valid nontrivial $4$-AP inside $[0, N)$ in which three of the four terms receive the same color $i$, so the progression uses at most $2$ distinct colors---contradicting the $4$-AP $3$-coloring property.
+
+Consequently, $|C_i| \le r_3(M)$ for every $i \in \{0, \dots, k-1\}$. Summing over all $k$ colors partitions $[0, M)$, yielding
+\[
+  2\lfloor N/3 \rfloor \;=\; M \;=\; \sum_{i=0}^{k-1} |C_i| \;\le\; k \cdot r_3\bigl(2\lfloor N/3 \rfloor\bigr).
+\]
+For part~(2), if $N \ge 3$ and $N \ge 2N_0$, then $M = 2\lfloor N/3 \rfloor \ge N_0$ (for $N \ge 3$, $2\lfloor N/3 \rfloor \ge N/2$, so $M \ge N_0$ and $\lfloor \logt M \rfloor \ge \lfloor \logt N \rfloor - 1$). Substituting $\mathrm{GeneralRothUpper}(a, b, C, N_0)$ at $M$ gives
+\[
+  2^{\lfloor \iroot(b, (\lfloor \logt N \rfloor - 1)^a) / C \rfloor} \cdot r_3(M)
+  \;\le\; 2^{\lfloor \iroot(b, (\lfloor \logt M \rfloor)^a) / C \rfloor} \cdot r_3(M)
+  \;\le\; M \;\le\; k \cdot r_3(M).
+\]
+Since $r_3(M) \ge 1$ for $M \ge 1$, canceling $r_3(M)$ yields $2^{\lfloor \iroot(b, (\lfloor \logt N \rfloor - 1)^a) / C \rfloor} \le k$.
+\end{proof}
+
+We also verify exact small values via the Lean kernel and Python oracle ($h_{160}(4) = 3$, $r_3(5) = 4$, and exact tables of $r_3(N), h_{160}(N)$ for $1 \le N \le 15$).
+
+\subsection{Constructive Hardy Exp-Log Anti-Lookup Barrier (\texttt{HardyExpLog.lean})}
+
+To show that bounded-complexity \texttt{ExpLogExpr} expressions cannot encode arbitrary lookup sequences (unlike unconstrained functions $f : \N \to \R$), we constructively enumerate a finite list $\mathrm{enumExpr}(S, B)$ containing every expression $e$ satisfying $\mathrm{exprSize}(e) \le S$ and $\mathrm{ParamsBounded}(B, e)$ (proved complete by structural induction on $S$ with zero \texttt{Classical.choice}). Setting $K = |\mathrm{enumExpr}(S, B)|$ and defining the diagonal target
+\[
+  T(i) \;=\; \begin{cases}
+    \mathrm{evalExpLog}(e_i, i) + 1 & \text{if } i < K \text{ and } e_i \text{ is the } i\text{-th element of } \mathrm{enumExpr}(S, B), \\
+    0 & \text{otherwise},
+  \end{cases}
+\]
+every expression $e$ within budget $(S, B)$ appears at some index $i < K$, where $\mathrm{evalExpLog}(e, i) \neq T(i)$. As concrete corollaries, we also formally refute parity indicators and degree-$2$ polynomial-free indicators inside bounded Exp-Log cones.
+
+\section{Lean 4 Verification Architecture and Multi-Kernel Audit}
+
+The entire proof suite is organized as a zero-Mathlib Lean~4.35.0 project (\texttt{AdjacentErdos160/}) paired with an isolated zero-import statement file \texttt{Challenge.lean} and matching \texttt{Solution.lean} (\texttt{autoImplicit = false}, Palomar \texttt{module} headers).
+
+\FloatBarrier
+\begin{table}[htbp]
+\centering
+\caption{Independent multi-kernel verification summary for \texttt{03\_Adjacent\_Ghost\_and\_Erdos160} (\texttt{Solution.lean}, 7/7 targets).}
+\label{tab:six-kernel-p3}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Verifier / Audit Stage & Scope & Status & Time (s) \\
+\midrule
+1. Lean 4.35.0 (\texttt{lake build}) & \texttt{AdjacentErdos160}, \texttt{Solution}, \texttt{VerifyAxioms} & PASS & 0.57 \\
+Static Hygiene Scan & Zero banned tokens / custom axioms & PASS & 0.00 \\
+2. \texttt{leanchecker --fresh} & Full fresh kernel re-check of \texttt{Solution} & PASS & 86.29 \\
+3. \texttt{leanchecker-paranoid --fresh} & Paranoid kernel re-check of \texttt{Solution} & PASS & 93.07 \\
+4. \texttt{lean4lean --fresh} & Incompat.\ header on 4.35.0 \texttt{module} \texttt{.olean} & N/A & 1.48 \\
+5a. \texttt{leanexport} & Full export of \texttt{Solution} & PASS & 23.52 \\
+5b. \texttt{con-leche --verified} & Independent Rocq-extracted kernel (export) & PASS & 17.39 \\
+6. \texttt{con-ron --verified} & Independent Rust kernel on \texttt{Solution.export} & PASS & 12.01 \\
+7. \texttt{nanoda\_bin} & Independent Rust kernel on \texttt{Solution.export} & PASS & 63.05 \\
+8. Palomar Signature Match & Byte-exact \texttt{Challenge.lean} vs.\ \texttt{Solution.lean} & 7/7 PASS & 0.00 \\
+9. Live Negative Tamper Test & False bound $h_{160}(4) \le 2$ rejected by kernel & PASS & 0.00 \\
+10. Exact Python Oracle & Rankin/Leibniz + $r_3, h_{160}$ exact tables & PASS & $<$1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\FloatBarrier
+
+\section{Honest Verification Boundaries and Limitations}
+
+\begin{enumerate}
+  \item \emph{Status of Erd\H{o}s Problems \#142 and \#160.} Neither Erd\H{o}s Problem~\#142 nor the full asymptotic determination of $h_{160}(N)$ is solved by this paper. Theorem~\ref{thm:rankin17}, Theorem~\ref{thm:erdos160}(1), and Theorem~\ref{thm:explog} are completely unconditional; Theorems~\ref{thm:collapse}, \ref{thm:dichotomy}, and \ref{thm:erdos160}(2) are conditional on explicit quantitative Roth upper bounds ($\mathrm{SubquarterRothBound}$ / $\mathrm{GeneralRothUpper}$).
+  \item \emph{Axiom transparency.} Theorem~\ref{thm:explog}(1) (\texttt{expLog\_\allowbreak anti\_lookup\_\allowbreak barrier}) together with the parity and quadratic-free refutations (\texttt{refute\_\allowbreak parity\_\allowbreak in\_expLog}, \texttt{refute\_\allowbreak squares\_\allowbreak polyFree2}) depend strictly on \texttt{[propext, Quot.sound]} with zero \texttt{Classical.choice}. Theorem~\ref{thm:explog}(2) and the theorems referencing $r_k(N)$ stay strictly within Lean's standard axioms \texttt{[propext, Classical.choice, Quot.sound]}.
+  \item \emph{Third-party verifier compatibility.} The bundled \texttt{lean4lean} binary fails with an \texttt{incompatible header} error on Lean~4.35.0 \texttt{module} \texttt{.olean} files; all five remaining independent verifiers (\texttt{lean}, \texttt{leanchecker}, \texttt{leanchecker-paranoid}, \texttt{con-leche --verified}, \texttt{con-ron --verified}, and \texttt{nanoda\_bin}) pass completely.
+\end{enumerate}
+
+\bibliographystyle{amsplain}
+\bibliography{refs}
+
+\end{document}

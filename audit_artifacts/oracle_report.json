@@ -1,0 +1,56 @@
+{
+  "rankin_and_leibniz": {
+    "leibniz_trials": 300,
+    "rankin_b_range": [
+      2,
+      500
+    ],
+    "max_loss_coeff": 150
+  },
+  "erdos160_exact_table": {
+    "r3_1_to_15": {
+      "1": 1,
+      "2": 2,
+      "3": 2,
+      "4": 3,
+      "5": 4,
+      "6": 4,
+      "7": 4,
+      "8": 4,
+      "9": 5,
+      "10": 5,
+      "11": 6,
+      "12": 6,
+      "13": 7,
+      "14": 8,
+      "15": 8
+    },
+    "h160_1_to_15": {
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3,
+      "9": 3,
+      "10": 3,
+      "11": 3,
+      "12": 3,
+      "13": 4,
+      "14": 4,
+      "15": 4
+    }
+  },
+  "frontier_comparison": {
+    "km_interval_width": 4094,
+    "raghavan_interval_width": 62,
+    "our_interval_width": 14,
+    "factor_vs_km": 292.43,
+    "factor_vs_raghavan": 4.43,
+    "erdos160_prior_555tery": "2/11 = 0.181818...",
+    "erdos160_our_subquarter_sup": "all s = a/b < 1/4 = 0.25 (e.g. 2/9 = 0.222..., 6/25 = 0.24)"
+  },
+  "status": "PASS"
+}

@@ -1,0 +1,67 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{Palomar555tery2026}
+{555tery}, \emph{\texttt{palomar-formalization}: {D}raft {PR}~\#1 for {R}oth
+  $2/11$ and {E}rd{\H{o}}s~\#160 bounds}, GitHub pull request, 2026,
+  \url{https://github.com/555tery/palomar-formalization/pull/1}.
+
+\bibitem{Behrend1946}
+F.~A. Behrend, \emph{On sets of integers which contain no three terms in
+  arithmetical progression}, Proceedings of the National Academy of Sciences of
+  the United States of America \textbf{32} (1946), no.~12, 331--332.
+
+\bibitem{BloomSisask2023}
+Thomas~F. Bloom and Olof Sisask, \emph{An improvement to the {K}elley--{M}eka
+  bounds on three-term arithmetic progressions}, 2023, arXiv:2309.02353.
+
+\bibitem{c0ldzy17_2026}
+{c0ldzy17}, \emph{\texttt{roth-subquarter}: {F}ormalization of subquarter
+  {R}oth bounds in {L}ean~4}, GitHub repository, 2026,
+  \url{https://github.com/c0ldzy17/roth-subquarter}.
+
+\bibitem{Elkin2011}
+Michael Elkin, \emph{An improved construction of progression-free sets}, Israel
+  Journal of Mathematics \textbf{184} (2011), 93--128.
+
+\bibitem{ErdosTuran1936}
+P.~Erd\H{o}s and P.~Tur\'an, \emph{On some sequences of integers}, Journal of
+  the London Mathematical Society \textbf{11} (1936), 261--264.
+
+\bibitem{Erdos1975}
+Paul Erd\H{o}s, \emph{Problems and results on combinatorial number theory
+  {III}}, Number Theory Day (Proceedings, Rockefeller University, 1976),
+  Lecture Notes in Mathematics \textbf{626} (1977), 43--72.
+
+\bibitem{FormalConjecturesErdos142}
+{Google DeepMind Formal Conjectures Contributors}, \emph{Formal {C}onjectures:
+  {E}rd{\H{o}}s {P}roblem \#142 and \#160 benchmarks}, GitHub repository, 2026,
+  \url{https://github.com/google-deepmind/formal-conjectures}.
+
+\bibitem{HunterBloomErdos160}
+Zach Hunter and Thomas~F. Bloom, \emph{Erd{\H{o}}s {P}roblem \#160: Four-term
+  arithmetic progression 3-colorings}, Erd\H{o}s Problems Database, 2025,
+  \url{https://www.erdosproblems.com/160}.
+
+\bibitem{KelleyMeka2023}
+Zander Kelley and Raghu Meka, \emph{Strong bounds for 3-progressions},
+  Proceedings of the 64th Annual IEEE Symposium on Foundations of Computer
+  Science (FOCS) (2023), 933--973, arXiv:2302.05537.
+
+\bibitem{OBryant2011}
+Kevin O'Bryant, \emph{Sets of integers that do not contain long arithmetic
+  progressions}, Electronic Journal of Combinatorics \textbf{18} (2011), no.~1,
+  \#P59.
+
+\bibitem{Rankin1961}
+R.~A. Rankin, \emph{Sets of integers containing not more than a given number of
+  terms in arithmetical progression}, Proceedings of the Royal Society of
+  Edinburgh Section A \textbf{65} (1961), no.~4, 332--344.
+
+\end{thebibliography}

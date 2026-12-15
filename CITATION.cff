@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this formalization or white paper, please cite it as below."
+type: software
+title: "Simultaneous Adjacent-Ratio Collapse on [3,16] via Zero-Mathlib Rankin 1961, Universal Subquarter Lift for Erdos Problem #160, and a Constructive Hardy Exp-Log Anti-Lookup Barrier"
+version: "1.0.0"
+date-released: "2026-12-14"
+license: Apache-2.0
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander Stephen"
+    affiliation: "Independent Researcher, Spokane, Washington, USA"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+    email: "0_0@0thernes.art"
+repository-code: "https://github.com/0thernes/erdos142-subquarter-ghost-erdos160"
+keywords:
+  - "Erdos Problem 142"
+  - "Lean 4"
+  - "zero-Mathlib"
+  - "Palomar"
+  - "combinatorial number theory"

@@ -1,0 +1,19 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AdjacentErdos160.Palomar.rankin_r17_lower",
+    "AdjacentErdos160.Palomar.adjacent_collapse_power_window_3_to_16",
+    "AdjacentErdos160.Palomar.adjacent_collapse_switch_dichotomy_3_to_16",
+    "AdjacentErdos160.Palomar.erdos160_prefix_two_thirds_reduction",
+    "AdjacentErdos160.Palomar.erdos160_subquarter_lift",
+    "AdjacentErdos160.Palomar.expLog_anti_lookup_barrier",
+    "AdjacentErdos160.Palomar.monomial_eventual_dominance"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
