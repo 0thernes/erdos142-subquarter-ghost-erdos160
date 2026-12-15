@@ -3,16 +3,15 @@
 version: v0.4
 project:
   name: 'Zero-Mathlib Rankin k=17 Lower Bound, [3, 16] Power-Window Adjacent-Ratio Collapse, Erdos #160
-    Subquarter Lift, and Anti-Lookup Hardy Exp-Log Grammar in Lean 4'
-  description: 'Zero-Mathlib Lean 4.35.0 formalization of four interlocking results on Erdos Problems
-    #142 and #160: (1) complete from-scratch proof of Rankin''s 1961 k = 17 lower bound N <= 2^(150 *
-    floor((log_2 N)^(1/5))) * r_17(N) for all N >= 2^32 with zero Rankin axioms; (2) simultaneous power-window
-    adjacent-ratio collapse inside [3, 16] (292x narrower than Kelley-Meka [3, 4096], 4x narrower than
-    [3, 64]) plus the persistence vs. two-index switch dichotomy under any parametric subquarter Roth
-    bound a/b > 1/5; (3) unconditional 2/3-prefix reduction and universal subquarter chromatic lift for
-    Erdos Problem #160 across all s = a/b < 1/4; and (4) positive-cone Hardy Exp-Log AST with a choice-free
-    constructive anti-lookup diagonalization barrier. 7 Palomar targets verified across five independent
-    kernels.'
+    Subquarter Lift, and Hardy Exp-Log Anti-Lookup Barrier in Lean 4'
+  description: 'Zero-Mathlib Lean 4.35.0 formalization of 7 Palomar-selected declarations on Erdos Problems
+    #142 and #160: (1) complete from-scratch formalization of Rankin''s 1961 k = 17 lower bound N <= 2^(150
+    * floor((log_2 N)^(1/5))) * r_17(N) for all N >= 2^32 (unconditional, zero Rankin axioms); (2-3) simultaneous
+    power-window adjacent-ratio collapse inside [3, 16] and persistence vs. two-index switch dichotomy
+    (parametric on SubquarterRothBound with rational exponent a/b > 1/5); (4-5) unconditional 2/3-prefix
+    reduction 2*(N/3) <= k * r_3(2*(N/3)) and parametric subquarter lift for Erdos Problem #160 across
+    all rational exponents s = a/b; and (6-7) constructive choice-free anti-lookup diagonalization barrier
+    and eventual dominance for positive-cone Hardy Exp-Log expressions (ExpLogExpr).'
   authors:
   - Alexander Stephen Donahue
   responsible_maintainers:
@@ -31,32 +30,21 @@ classification:
   - 03B35
   - 68V15
 sources:
-- title: 'Simultaneous Adjacent-Ratio Collapse on [3,16] via Zero-Mathlib Rankin 1961, Universal Subquarter
-    Lift for Erdos Problem #160, and a Constructive Hardy Exp-Log Anti-Lookup Barrier'
-  authors:
-  - Alexander Stephen Donahue
-  id: https://github.com/0thernes/erdos142-subquarter-ghost-erdos160
-  type: original-proof
-  relationship: other
-  author_endorsement: participated
-  note: 'Original zero-Mathlib Lean 4.35.0 formalization and AMS-LaTeX preprint (not externally peer reviewed);
-    collapse/lift theorems take parametric Roth hypotheses cleanly, while Erdos Problems #142 and #160
-    remain open.'
 - title: Sets of integers containing not more than a given number of terms in arithmetical progression
   authors:
   - Robert A. Rankin
   id: https://doi.org/10.1017/S0080454100007792
   type: article
   location: 4-level sphere-preimage lower bound for k = 2^4 + 1 = 17
-  relationship: background
+  relationship: formalizes
   author_endorsement: not-contacted
-  note: Proved from scratch inside this zero-Mathlib development to make the [3, 16] power-window adjacent-ratio
-    collapse unconditional on Rankin k = 17.
+  note: 'Formalized directly by rankin_r17_lower in zero-Mathlib Lean 4.35.0. The [3, 16] power-window
+    adjacent-ratio collapse and switch dichotomy, Erdos #160 prefix reduction and parametric subquarter
+    lift, and constructive ExpLogExpr anti-lookup barrier are original contributions of this development.'
 status:
-  scope: '7 Palomar-isolated zero-Mathlib Lean 4.35.0 theorems verified across five independent kernels.
-    Rankin k=17 and the Hardy Exp-Log barrier are unconditional; [3,16] collapse and Erdos #160 lifts
-    are parametric over any subquarter Roth bound (compatible with c0ldzy17/roth-subquarter). Erdos #142
-    and #160 remain open.'
+  scope: '7 Palomar-selected zero-Mathlib Lean 4.35.0 declarations. Rankin k=17, Erdos #160 prefix reduction,
+    and the ExpLogExpr barrier are unconditional; [3, 16] collapse and Erdos #160 lift are explicitly
+    parametric over Roth upper-bound hypotheses. Erdos Problems #142 and #160 remain open.'
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: &id001
@@ -92,7 +80,9 @@ status:
   - declaration: AdjacentErdos160.Palomar.expLog_anti_lookup_barrier
     file: Solution.lean
     sorry_count: 0
-    axioms: *id001
+    axioms:
+    - propext
+    - Quot.sound
     comparator_config: comparator.json
   - declaration: AdjacentErdos160.Palomar.monomial_eventual_dominance
     file: Solution.lean
@@ -109,14 +99,14 @@ automation:
     - Gemini (Antigravity)
     - Claude / Codex (local agentic workflows)
     framework: Antigravity
-    tool_setup: Zero-Mathlib Lean 4.35.0, five independent kernel checkers (lean, leanchecker, leanchecker-paranoid,
-      con-leche, con-ron, nanoda_bin), exact Python/C++20 oracles, Tectonic AMS-LaTeX.
-  notes: AI-assisted research and formalization under human direction; every headline theorem is independently
-    verified across five operational Lean 4.35.0 kernels with zero sorry and zero custom axioms.
+    tool_setup: Zero-Mathlib Lean 4.35.0, local checker modes (leanchecker, leanchecker-paranoid), local
+      independent kernel implementations (con-leche, con-ron, nanoda_bin), exact Python oracles, Tectonic
+      AMS-LaTeX.
+  notes: AI-assisted research and formalization under human direction; every selected declaration compiles
+    with zero sorry and zero custom axioms.
 review:
   status: self-assessed
-  notes: Not externally peer reviewed. Independently verified across five operational Lean 4.35.0 kernels
-    (lean, leanchecker --fresh, leanchecker-paranoid --fresh, leanexport -> con-leche --verified, con-ron
-    --verified, nanoda_bin), exact Challenge/Solution signature match, live negative tamper tests, and
-    independent Python/C++20 oracles. (Bundled lean4lean returns incompatible header on Lean 4.35.0 module
-    .olean files and is recorded as N/A.)
+  notes: Not externally peer reviewed. Self-assessed locally with Lean 4.35.0, checker modes leanchecker
+    --fresh and leanchecker-paranoid --fresh, three external kernel implementations (con-leche --verified,
+    con-ron --verified, nanoda_bin), exact Challenge/Solution kernel constant parity verification, and
+    an exact Python oracle. Apache-2.0 governs the full repository snapshot.

@@ -29,33 +29,39 @@ def IsOptimalKAP (k n x : Nat) : Prop :=
   (∃ A, IsKAPFree k n A ∧ countBool A n = x) ∧
   (∀ A, IsKAPFree k n A → countBool A n ≤ x)
 
-private theorem countBool_le_n (A : Nat → Bool) (n : Nat) : countBool A n ≤ n := by
-  induction n with
-  | zero => exact Nat.zero_le _
-  | succ n ih => unfold countBool; split <;> omega
+theorem countBool_le_n (A : Nat → Bool) : ∀ n : Nat, countBool A n ≤ n
+  | 0 => Nat.le_refl 0
+  | n + 1 =>
+    Bool.casesOn (motive := fun b => countBool A n + (if b = true then 1 else 0) ≤ n + 1) (A n)
+      (Nat.le_trans (countBool_le_n A n) (Nat.le_succ n))
+      (Nat.succ_le_succ (countBool_le_n A n))
 
-private theorem exists_max_le (P : Nat → Prop) (h0 : P 0) (b : Nat) :
-    ∃ x, P x ∧ x ≤ b ∧ ∀ y, P y → y ≤ b → y ≤ x := by
-  induction b with
-  | zero => exact ⟨0, h0, Nat.le_refl _, fun _ _ hy => hy⟩
-  | succ b ih =>
-    by_cases hx : P (b + 1)
-    · exact ⟨b + 1, hx, Nat.le_refl _, fun _ _ hy => hy⟩
-    · obtain ⟨x, hpx, hxb, hmax⟩ := ih
-      refine ⟨x, hpx, by omega, fun y hpy hyb => hmax y hpy ?_⟩
-      have hne : y ≠ b + 1 := fun h => hx (h ▸ hpy)
-      omega
+theorem exists_max_le (P : Nat → Prop) (h0 : P 0) :
+    ∀ b : Nat, ∃ x, P x ∧ x ≤ b ∧ ∀ y, P y → y ≤ b → y ≤ x
+  | 0 => Exists.intro 0 (And.intro h0 (And.intro (Nat.le_refl 0) (fun _y _hpy hy => hy)))
+  | b + 1 =>
+    Or.elim (Classical.em (P (b + 1)))
+      (fun hx => Exists.intro (b + 1) (And.intro hx (And.intro (Nat.le_refl (b + 1)) (fun _y _hpy hy => hy))))
+      (fun hnx =>
+        Exists.elim (exists_max_le P h0 b) (fun x h =>
+          Exists.intro x (And.intro h.1 (And.intro (Nat.le_trans h.2.1 (Nat.le_succ b)) (fun y hpy hyb =>
+            Or.elim (Nat.eq_or_lt_of_le hyb)
+              (fun heq => False.elim (hnx (Eq.subst heq hpy)))
+              (fun hlt => h.2.2 y hpy (Nat.le_of_lt_succ hlt)))))))
 
-theorem exists_optimalKAP (k n : Nat) (hk : 0 < k) : ∃ x, IsOptimalKAP k n x := by
-  have h0 : ∃ A, IsKAPFree k n A ∧ countBool A n = 0 := by
-    refine ⟨fun _ => false, ?_, ?_⟩
-    · intro a d _ hap
-      exact Bool.false_ne_true (hap 0 hk).2
-    · induction n with
-      | zero => rfl
-      | succ m ih => simp [countBool, ih]
-  obtain ⟨x, hx, _, hmax⟩ := exists_max_le (fun x => ∃ A, IsKAPFree k n A ∧ countBool A n = x) h0 n
-  exact ⟨x, hx, fun A hf => hmax _ ⟨A, hf, rfl⟩ (countBool_le_n A n)⟩
+theorem countBool_false : ∀ n : Nat, countBool (fun _m => false) n = 0
+  | 0 => rfl
+  | n + 1 => countBool_false n
+
+theorem exists_optimalKAP (k n : Nat) (hk : 0 < k) : ∃ x, IsOptimalKAP k n x :=
+  have h0 : ∃ A, IsKAPFree k n A ∧ countBool A n = 0 :=
+    Exists.intro (fun _m => false)
+      (And.intro
+        (fun _a _d _hd hap => Bool.false_ne_true (hap 0 hk).2)
+        (countBool_false n))
+  Exists.elim (exists_max_le (fun x => ∃ A, IsKAPFree k n A ∧ countBool A n = x) h0 n)
+    (fun x h =>
+      Exists.intro x (And.intro h.1 (fun A hf => h.2.2 (countBool A n) (Exists.intro A (And.intro hf rfl)) (countBool_le_n A n))))
 
 /-- Exact Szemerédi/Erdős–Turán interval extremum `r_k(n)` on `[0, n)` (totalized at `k = 0`). -/
 noncomputable def r (k n : Nat) : Nat :=
@@ -103,7 +109,6 @@ inductive ExpLogExpr : Type where
   | mul (e1 e2 : ExpLogExpr) : ExpLogExpr
   | divConst (e : ExpLogExpr) (d : Nat) : ExpLogExpr
   | exp2 (e : ExpLogExpr) : ExpLogExpr
-  deriving DecidableEq, Repr
 
 def evalExpLog : ExpLogExpr → Nat → Nat
   | .const c, _ => c

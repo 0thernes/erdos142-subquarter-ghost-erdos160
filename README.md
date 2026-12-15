@@ -1,39 +1,25 @@
-# Pillar 3: Simultaneous Adjacent-Ratio Collapse on [3,16] via Zero-Mathlib Rankin 1961, Universal Subquarter Lift for Erdos Problem #160, and a Constructive Hardy Exp-Log Anti-Lookup Barrier
+# Zero-Mathlib Rankin `k = 17` Lower Bound, `[3, 16]` Power-Window Adjacent-Ratio Collapse, Erdős #160 Subquarter Lift, and Hardy Exp-Log Anti-Lookup Barrier
 
 - **Author:** Alexander Stephen Donahue (Independent Researcher, Spokane, Washington, USA)
 - **ORCID:** [0009-0006-8168-9648](https://orcid.org/0009-0006-8168-9648) · **GitHub:** [https://github.com/0thernes](https://github.com/0thernes) · **Email:** `0_0@0thernes.art`
-- **Version:** `v1.0.0` (2026-12-14) · **Status:** *Not peer reviewed*
-- **Licenses:** Code (`*.lean`, `*.py`, `*.cpp`) under **Apache-2.0** (`LICENSE`); manuscript and docs under **CC-BY-4.0** (`LICENSE-DOCS`).
+- **Release Version:** `v1.0.0` (Zenodo DOI [`10.5281/zenodo.25225171`](https://doi.org/10.5281/zenodo.25225171) · SWHID `swh:1:snp:12029ed80bf1e06bdf171c06baf83ae3a7b0cdc8`) · **Status:** *Not peer reviewed*
+- **License:** **Apache-2.0** (`LICENSE` governs the entire repository snapshot, including code, documentation, and included manuscript files).
 
-## Executive Summary
+## Scope & Selected Palomar Targets (`comparator.json`, 7 declarations)
 
-First zero-Mathlib Lean 4.35.0 formalization of Rankin's 1961 k=17 Behrend construction (N <= 2^(150 * floor((log_2 N)^(1/5))) * r_17(N) for all N >= 2^32), compressing the simultaneous power-window adjacent-ratio collapse range from [3, 4096] (KM) and [3, 64] (1/6) down to [3, 16] (width 14, 292.4x compression vs KM) with an asymptotic persistence vs two-index recurring-switch dichotomy; unconditional Erdos #160 prefix 2/3-reduction lifting ANY rational Roth exponent s = a/b < 1/4 to h_160(N) >= exp(c (log N)^s) (strictly past 555tery's 2/11); and a zero-Classical.choice Hardy Exp-Log anti-lookup diagonalization barrier plus monomial eventual-dominance theorem.
+1. `rankin_r17_lower` (**Unconditional, formalizes Rankin 1961** `doi:10.1017/S0080454100007792`): Proves from scratch in zero-Mathlib Lean 4.35.0 that for every `N ≥ 2^32`, `N ≤ 2^(150 * ⌊(log_2 N)^(1/5)⌋) * r_17(N)`.
+2. `adjacent_collapse_power_window_3_to_16` (**Parametric on `SubquarterRothBound`**): Given any Roth 3-AP upper bound with rational exponent `a/b > 1/5`, proves simultaneous adjacent-ratio collapse `2^(Δ - 2) * r_{3+m}(n) < r_{3+m+1}(n)` across an entire power window `[X_m, X_m^H]` for some index `3 + m ∈ [3, 16]` (unconditional on Rankin `k = 17`; numerically compressing the index range vs. `[3, 4096]` at `1/12` and `[3, 64]` at `1/6`).
+3. `adjacent_collapse_switch_dichotomy_3_to_16` (**Parametric on `SubquarterRothBound`**): Proves the asymptotic persistence vs. two-index switch dichotomy inside `[3, 16]`.
+4. `erdos160_prefix_two_thirds_reduction` (**Unconditional**): Proves `2 * (N / 3) ≤ k * r_3(2 * (N / 3))` for every 4-AP 3-coloring `c : [0, N) → [0, k)` (Erdős Problem #160).
+5. `erdos160_subquarter_lift` (**Parametric on `GeneralRothUpper`**): Lifts any rational-exponent Roth upper bound `s = a/b` (including all `s < 1/4`) to `2^(⌊(log_2 (2*(N/3)))^(a/b)⌋ / C) ≤ k` for every 4-AP 3-coloring of `[0, N)`.
+6. `expLog_anti_lookup_barrier` (**Unconditional, zero `Classical.choice`**): Constructive diagonalization barrier showing no single bounded positive-cone Hardy Exp-Log expression (`ExpLogExpr`) can represent arbitrary finite-lookup modifications.
+7. `monomial_eventual_dominance` (**Unconditional**): Eventual dominance for bounded positive-cone Exp-Log expressions.
 
-## Deliverables
+## Verification Summary (Local Self-Assessment)
 
-- **AMS-LaTeX White Paper:** `paper/main.pdf` (source: `paper/main.tex`, `paper/refs.bib`, arXiv bundle: `paper/arxiv_submission.tar.gz`)
-- **Isolated Palomar Statement File:** `Challenge.lean` (7 targets in `AdjacentErdos160.Palomar`)
-- **Complete Proof & Axiom Audit:** `Solution.lean`, `VerifyAxioms.lean`, `AdjacentErdos160/`, `comparator.json`, `formalization.yaml`
-- **Verification Receipts:** `audit_artifacts/six_kernel_report.json`, `audit_artifacts/oracle_report.json`
-- **Integrity & Release Docs:** `STATEMENT_FIDELITY.md`, `CLAIMS.md`, `LIMITATIONS.md`, `REPLICATION.md`, `CITATION.cff`, `CHECKSUMS.sha256`
-
-## Verbatim Multi-Kernel Verification Summary
-
-| Verification Stage | Status | Exit Code | Time (s) |
-| :--- | :---: | :---: | :---: |
-| 1. Primary Lean 4.35.0 kernel (lake build) | PASS | `0` | 0.57 |
-| Static Hygiene Scan | PASS | `0` | 0.00 |
-| 2. leanchecker --fresh Solution | PASS | `0` | 86.29 |
-| 3. leanchecker-paranoid --fresh Solution | PASS | `0` | 93.07 |
-| 4. lean4lean --fresh Solution | N/A (4.35.0 module header) | `1` | 1.48 |
-| 5a. leanexport Solution | PASS | `0` | 23.52 |
-| 5b. con-leche --verified Solution.export | PASS | `0` | 17.39 |
-| 6. con-ron --verified Solution.export | PASS | `0` | 12.01 |
-| 7. nanoda_bin Solution.export | PASS | `0` | 63.05 |
-| Challenge/Solution Exact Signature Match | PASS | `0` | 0.00 |
-| Negative Tamper Test (False Bound Rejected) | PASS | `1` | 0.00 |
+- **Lean 4.35.0 & Multi-Kernel Self-Assessment:** Verified locally with primary Lean `4.35.0` (`lake build`), two Lean checker modes (`leanchecker --fresh`, `leanchecker-paranoid --fresh`), three independent external kernel implementations (`con-leche --verified`, `con-ron --verified`, `nanoda_bin`; bundled `lean4lean` N/A on Lean `4.35.0` `module` `.olean` files), exact kernel constant parity across `Challenge.lean` and `Solution.lean`, negative tamper rejection, and an exact Python oracle (`audit_artifacts/`).
+- **Axioms:** `expLog_anti_lookup_barrier` depends strictly on `[propext, Quot.sound]` (zero `Classical.choice`); the other six selected declarations depend strictly on `[propext, Classical.choice, Quot.sound]`, with zero `sorry`, zero `admit`, zero `native_decide`, and zero custom axioms.
 
 ## Honest Boundary Notice
 
-- **Erdos Problem #142 remains OPEN.** See `CLAIMS.md` and `LIMITATIONS.md` for full scope and verification boundaries.
-- AI-assisted research and formalization disclosure is included in `LIMITATIONS.md` and the manuscript acknowledgments.
+- **Erdős Problems #142 and #160 remain OPEN.** Targets 2, 3, and 5 take explicit parametric Roth hypotheses cleanly (compatible with external Lean 4.34.1 `s < 1/4` formalizations such as `c0ldzy17/roth-subquarter`) without claiming an independent proof of Roth's upper bound. AI assistance is disclosed; see `CLAIMS.md` and `LIMITATIONS.md`.
